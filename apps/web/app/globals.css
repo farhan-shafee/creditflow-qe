@@ -1298,6 +1298,11 @@ details[open]>summary {
   margin: 22px 0;
 }
 
+[data-testid="evidence-view"] a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .evidence-grid .panel {
   padding: 22px;
 }

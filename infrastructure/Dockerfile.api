@@ -1,7 +1,8 @@
 FROM maven:3.9.11-eclipse-temurin-21 AS build
 WORKDIR /src
 COPY . .
-RUN sh ./mvnw -B -pl services/banking-api -am package -DskipTests
+# The builder already supplies the exact wrapper-pinned Maven version.
+RUN mvn --version && mvn -B -pl services/banking-api -am package -DskipTests
 
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app

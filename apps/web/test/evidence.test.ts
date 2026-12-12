@@ -144,11 +144,26 @@ test('does not allow production verification or monitor rollout claims to be ele
   assert.equal(getEvidenceView(monitor, now).state, 'unavailable');
 });
 
-test('pins report links and returns independent validated data', () => {
+test('pins report links, preserves independent validated data and separates dated provider observations', () => {
   const input = fixture();
   const view = available(input);
   assert.equal(view.latestMainCI.runUrl, 'https://github.com/farhan-shafee/creditflow-qe/actions/runs/41886196621');
   assert.equal(view.production.sourceUrl, 'https://github.com/farhan-shafee/creditflow-qe/blob/4fac13ac84565296281fed72ae6e1b1dd9b3be55/docs/evidence/financial-workspace-20261104.md');
   input.production.webRevision = 'bad';
   assert.equal(view.production.webRevision, 'b286242e0b3e8f3aa1539a256662865ba4002ef1');
+
+  // Extend the existing provenance case rather than invalidate the frozen
+  // 57-case evidence contract or relabel historical receipts.
+  const panel = readFileSync(new URL('../app/EvidenceView.tsx', import.meta.url), 'utf8');
+  assert.match(panel, /Dated provider observation/);
+  assert.match(panel, /9396c9f7c29f3dda45066b99eb603ee6bf76c51b/);
+  assert.match(panel, /04aa8b60017788fe9fe5efbc915b79bd18efa469/);
+  assert.match(panel, /No account was created and no transaction was posted/);
+  assert.match(panel, /not a new financial acceptance/);
+  assert.equal(source.observedAt, '2026-11-04T19:26:03.667Z');
+  const simulator = readFileSync(new URL('../app/components/Simulator.tsx', import.meta.url), 'utf8');
+  assert.match(simulator, /className="table-scroll" role="region" tabIndex=\{0\} aria-label="Scrollable transaction ledger"/);
+  const styles = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');
+  assert.match(styles, /\[data-testid="evidence-view"\] a\s*\{\s*text-decoration: underline;/);
+
 });
