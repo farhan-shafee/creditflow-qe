@@ -161,4 +161,9 @@ test('pins report links, preserves independent validated data and separates date
   assert.match(panel, /No account was created and no transaction was posted/);
   assert.match(panel, /not a new financial acceptance/);
   assert.equal(source.observedAt, '2026-11-04T19:26:03.667Z');
+  const simulator = readFileSync(new URL('../app/components/Simulator.tsx', import.meta.url), 'utf8');
+  assert.match(simulator, /className="table-scroll" role="region" tabIndex=\{0\} aria-label="Scrollable transaction ledger"/);
+  const styles = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');
+  assert.match(styles, /\[data-testid="evidence-view"\] a\s*\{\s*text-decoration: underline;/);
+
 });
