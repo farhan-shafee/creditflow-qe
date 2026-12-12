@@ -152,3 +152,14 @@ test('pins report links and returns independent validated data', () => {
   input.production.webRevision = 'bad';
   assert.equal(view.production.webRevision, 'b286242e0b3e8f3aa1539a256662865ba4002ef1');
 });
+
+
+test('dated provider observation stays separate from historical snapshot and financial acceptance', () => {
+  const panel = readFileSync(new URL('../app/EvidenceView.tsx', import.meta.url), 'utf8');
+  assert.match(panel, /Dated provider observation/);
+  assert.match(panel, /9396c9f7c29f3dda45066b99eb603ee6bf76c51b/);
+  assert.match(panel, /04aa8b60017788fe9fe5efbc915b79bd18efa469/);
+  assert.match(panel, /No account was created and no transaction was posted/);
+  assert.match(panel, /not a new financial acceptance/);
+  assert.equal(source.observedAt, '2026-11-04T19:26:03.667Z');
+});
